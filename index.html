@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio de Imágenes IA PRO — Edición, Diseño y Generación Offline en tu PC</title>
+<meta name="description" content="Suite todo-en-uno para crear, editar, restaurar, escalar ×4, hacer collages, códigos QR y piezas publicitarias con IA local (AMD/NVIDIA) y en línea gratuita.">
+<style>
+  :root{
+    --bg:#090b10;--bg2:#0f131c;--card:#141925;--line:#232b3d;
+    --text:#eef2fa;--muted:#94a0b8;--accent:#7c6dff;--accent2:#38d6ff;--ok:#34d399;--warn:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1100px 520px at 15% -5%,rgba(124,109,255,.22),transparent 60%),
+               radial-gradient(900px 480px at 90% 10%,rgba(56,214,255,.12),transparent 55%),var(--bg);
+    color:var(--text);line-height:1.55;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+  header{
+    position:sticky;top:0;z-index:30;background:rgba(9,11,16,.84);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+  .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#090b10;font-weight:800}
+  .nav-links{display:flex;gap:18px;font-size:13.5px;color:var(--muted);align-items:center;flex-wrap:wrap}
+  .nav-links a:hover{color:#fff}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 18px;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:#fff;transition:.16s;
+  }
+  .btn:hover{transform:translateY(-1px);border-color:#3b4866}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#5364ff);border-color:transparent;box-shadow:0 10px 28px rgba(124,109,255,.32)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ok{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent}
+  .hero{padding:68px 0 48px;text-align:center}
+  .pill-top{
+    display:inline-block;padding:5px 13px;border-radius:99px;font-size:12px;font-weight:600;
+    background:rgba(124,109,255,.15);border:1px solid rgba(124,109,255,.4);color:#d7d2ff;margin-bottom:16px;
+  }
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 auto 16px;max-width:840px;letter-spacing:-.5px}
+  .hero p{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:700px;margin:0 auto 28px}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;
+    margin:44px 0 12px;
+  }
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:22px;color:var(--accent2)}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  section{padding:54px 0}
+  h2{font-size:clamp(22px,3.2vw,32px);margin:0 0 10px;text-align:center}
+  .sub{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 34px;font-size:15px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .card p{margin:0;color:var(--muted);font-size:13.8px}
+  .tag-free{font-size:11px;padding:2px 8px;border-radius:8px;background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+  .tag-pro{font-size:11px;padding:2px 8px;border-radius:8px;background:rgba(124,109,255,.18);color:#d7d2ff;border:1px solid rgba(124,109,255,.4)}
+  /* Pricing & Interactive Order Box */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:stretch}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+  .plan.destacado{border-color:var(--accent);box-shadow:0 16px 45px rgba(124,109,255,.2)}
+  .precio{font-size:34px;font-weight:800;margin:10px 0 4px}
+  .precio small{font-size:13px;font-weight:400;color:var(--muted)}
+  .lista-check{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+  .lista-check li{padding:6px 0;font-size:13.5px;color:#d6deed;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .lista-check li::before{content:"✓ ";color:var(--ok);font-weight:700}
+  .activador{
+    background:linear-gradient(180deg,#161c2b,#111520);border:1px solid var(--line);
+    border-radius:20px;padding:28px;max-width:760px;margin:0 auto;
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.form-grid{grid-template-columns:1fr}}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  input,select{
+    width:100%;background:#0b0e15;border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;color:#fff;font-size:14px;font-family:inherit;
+  }
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .pasos-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:26px}
+  .paso-item{background:#0e121b;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .paso-item b{color:var(--accent2);font-size:13px;display:block;margin-bottom:4px}
+  .paso-item span{font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="logo">◆</div>
+      <span>Estudio de Imágenes IA <small style="color:var(--accent2);font-weight:600">PRO</small></span>
+    </div>
+    <div class="nav-links">
+      <a href="#funciones">Funciones</a>
+      <a href="#precios">Planes</a>
+      <a href="#activar">Activar Licencia</a>
+      <a href="#descargar" class="btn primary" style="padding:8px 14px;font-size:13px">Descargar Gratis</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="pill-top">100 % Local en tu PC (AMD RX / NVIDIA) + Respaldo en Línea Gratis</div>
+    <h1>Crea, edita, restaura y diseña imágenes profesionales sin suscripciones</h1>
+    <p>Una sola herramienta lista para usar en Windows: generación con IA, edición instantánea en PC, procesamiento por lotes en <code>.ZIP</code>, collages, códigos QR locales y piezas publicitarias con texto perfecto.</p>
+    <div class="hero-cta" id="descargar">
+      <a id="btnDescargaDirecta" href="https://github.com/corderorauly-raullg57/Estudio-Imagenes-IA/releases/latest/download/Estudio_Imagenes_IA_Pro.zip" class="btn primary">⬇ Descargar Estudio IA PRO (.ZIP)</a>
+      <a href="#activar" class="btn">🔑 Ya tengo mi ID · Pedir Licencia</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3 días gratis</b><span>Prueba todas las herramientas PRO sin compromiso</span></div>
+      <div class="stat"><b>AMD & NVIDIA</b><span>Soporte nativo ROCm/Vulkan (RX 6600) y CUDA</span></div>
+      <div class="stat"><b>Modo Offline</b><span>Trabaja sin Internet con modelos descargables o respaldo</span></div>
+      <div class="stat"><b>Pago Único</b><span>Licencia vitalicia por equipo, sin mensualidades</span></div>
+    </div>
+  </section>
+
+  <section id="funciones">
+    <h2>Todo lo que puedes hacer en un mismo lugar</h2>
+    <p class="sub">Diseñado para emprendedores, tiendas, imprentas, creadores de contenido y negocios que necesitan resultados rápidos.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>🎨 Crear Imágenes con IA <span class="tag-free">Local + Online</span></h3>
+        <p>19 estilos profesionales, mejora y traducción automática de prompts con Ollama o FreeLLMAPI y alta resolución en dos pasadas.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Edición Rápida y Lotes ZIP <span class="tag-pro">PRO</span></h3>
+        <p>Ajustes de luz, color, 12 filtros, marcos Polaroid, marcas de agua, tamaños para redes y exportación masiva en un solo archivo <code>.ZIP</code>.</p>
+      </div>
+      <div class="card">
+        <h3>🖼 Transformar, Inpaint y Outpaint <span class="tag-pro">PRO</span></h3>
+        <p>Cambia estilos conservando composición (ControlNet), retoca zonas pintadas con pincel y amplía el lienzo de tus fotos.</p>
+      </div>
+      <div class="card">
+        <h3>🔍 Restaurar y Escalar ×4 <span class="tag-pro">PRO</span></h3>
+        <p>Recupera fotos borrosas o antiguas y aumenta su resolución hasta 4 veces con Real-ESRGAN directamente en tu tarjeta gráfica.</p>
+      </div>
+      <div class="card">
+        <h3>📢 Publicidad + QR Local <span class="tag-free">Incluido</span></h3>
+        <p>Plantillas de ofertas, etiquetas de precio, collages (2×1, 2×2, 3×1) y generador de códigos QR nítidos sin depender de Internet.</p>
+      </div>
+      <div class="card">
+        <h3>💾 Respaldo y Carga de Modelos <span class="tag-pro">PRO</span></h3>
+        <p>Descargas reanudables ante cortes de luz o red, y respaldo incremental de tus modelos de ComfyUI y Ollama hacia disco externo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <h2>Elige tu modalidad</h2>
+    <p class="sub">Descarga gratis hoy, pruébalo en tu PC y activa la licencia permanente cuando quieras.</p>
+    <div class="plans">
+      <div class="plan">
+        <b>Edición Gratuita + Prueba 3 Días</b>
+        <div class="precio">$0 <small>/ prueba inicial</small></div>
+        <ul class="lista-check">
+          <li>3 días completos con todas las funciones PRO</li>
+          <li>Edición rápida en PC, collages y QR local gratis siempre</li>
+          <li>Generación de imágenes en línea gratuita incluida</li>
+          <li>Detección automática de GPU AMD / NVIDIA</li>
+        </ul>
+        <a href="#descargar" class="btn">Descargar ahora</a>
+      </div>
+
+      <div class="plan destacado">
+        <b style="color:var(--accent2)">Licencia PRO Vitalicia (1 PC)</b>
+        <div class="precio">$25 <small>USD · pago único</small></div>
+        <ul class="lista-check">
+          <li>Activación permanente ligada al ID de tu equipo</li>
+          <li>Procesamiento por lotes en <code>.ZIP</code> ilimitado</li>
+          <li>IA Local completa: Transformar, Inpaint, Ampliar y Escalar ×4</li>
+          <li>Gestor de respaldo y carga de modelos offline</li>
+          <li>Soporte directo por WhatsApp</li>
+        </ul>
+        <a href="#activar" class="btn primary">Solicitar Clave Vitalicia</a>
+      </div>
+
+      <div class="plan">
+        <b>Paquete Llave en Mano + Modelos</b>
+        <div class="precio">$45 <small>USD · entrega directa</small></div>
+        <ul class="lista-check">
+          <li>Todo lo incluido en la Licencia PRO Vitalicia</li>
+          <li>Banco completo de modelos pre-descargados (~12 GB)</li>
+          <li>Listo para copiar y cargar sin gastar datos de Internet</li>
+          <li>Configuración asistida para GPU AMD RX o NVIDIA</li>
+        </ul>
+        <a href="#activar" class="btn">Pedir Paquete Completo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="activar">
+    <h2>Activa tu Licencia en 3 simples pasos</h2>
+    <p class="sub">No necesitas tarjeta internacional: paga con USDT, TRX o QvaPay y recibe tu clave al instante.</p>
+    <div class="activador">
+      <div class="pasos-bar">
+        <div class="paso-item"><b>Paso 1 · Descarga y abre</b><span>Ejecuta <code>Estudio_Imagenes.bat</code> y pulsa <b>★ Activar PRO</b>.</span></div>
+        <div class="paso-item"><b>Paso 2 · Copia tu ID</b><span>Copia tu código único (ej. <code>EAI-4A9F-10B2</code>) y pégalo abajo.</span></div>
+        <div class="paso-item"><b>Paso 3 · Recibe tu clave</b><span>Envía tu pedido por WhatsApp, realiza el pago y activa al instante.</span></div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="cliId">Tu ID de Equipo (aparece dentro de la app)</label>
+          <input type="text" id="cliId" placeholder="ej. EAI-4A9F-10B2">
+        </div>
+        <div>
+          <label for="cliPlan">Plan elegido</label>
+          <select id="cliPlan">
+            <option value="Licencia PRO Vitalicia ($25 USD)">Licencia PRO Vitalicia ($25 USD)</option>
+            <option value="Paquete Llave en Mano + Modelos ($45 USD)">Paquete Llave en Mano + Modelos ($45 USD)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cliPago">Método de pago preferido</label>
+          <select id="cliPago">
+            <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+            <option value="TRX (Tron)">TRX (Tron)</option>
+            <option value="QvaPay">QvaPay</option>
+            <option value="Otro / Consultar">Otro / Consultar</option>
+          </select>
+        </div>
+        <div>
+          <label for="cliNombre">Tu nombre o negocio (opcional)</label>
+          <input type="text" id="cliNombre" placeholder="ej. Estudio Fotográfico / Tienda">
+        </div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnEnviarPedidoWa" class="btn ok" style="flex:1;min-width:240px">💬 Enviar ID y Pedir Licencia por WhatsApp</button>
+        <button id="btnEnviarPedidoMail" class="btn">✉ Pedir por Correo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Desarrollado por <b>Rauly · Herramix / HiSpaNet</b> · Contacto directo: <a href="https://wa.me/5355081288" style="color:var(--accent2)">+53 55081288</a> · <a href="mailto:corderorauly@gmail.com" style="color:var(--accent2)">corderorauly@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('btnEnviarPedidoWa').addEventListener('click', () => {
+  const id = document.getElementById('cliId').value.trim().toUpperCase();
+  if (!id) {
+    alert('Por favor escribe tu ID de Equipo (lo ves pulsando "★ Activar PRO" dentro del programa).');
+    document.getElementById('cliId').focus();
+    return;
+  }
+  const plan = document.getElementById('cliPlan').value;
+  const pago = document.getElementById('cliPago').value;
+  const nom = document.getElementById('cliNombre').value.trim();
+  const texto =
+    'Hola Rauly, quiero activar *Estudio de Imágenes IA PRO*.\n\n' +
+    '• *ID de Equipo:* ' + id + '\n' +
+    '• *Plan:* ' + plan + '\n' +
+    '• *Método de pago:* ' + pago +
+    (nom ? '\n• *Cliente:* ' + nom : '');
+  window.open('https://wa.me/5355081288?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+});
+
+document.getElementById('btnEnviarPedidoMail').addEventListener('click', () => {
+  const id = document.getElementById('cliId').value.trim().toUpperCase() || 'SIN-ID';
+  const plan = document.getElementById('cliPlan').value;
+  const pago = document.getElementById('cliPago').value;
+  const sub = encodeURIComponent('Solicitud Licencia PRO - Estudio de Imágenes IA (' + id + ')');
+  const body = encodeURIComponent('Hola Rauly,\n\nSolicito mi clave de activación vitalicia:\nID de Equipo: ' + id + '\nPlan: ' + plan + '\nMétodo de pago: ' + pago + '\n');
+  window.location.href = 'mailto:corderorauly@gmail.com?subject=' + sub + '&body=' + body;
+});
+</script>
+</body>
+</html>
