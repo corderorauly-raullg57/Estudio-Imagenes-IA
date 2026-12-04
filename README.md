@@ -1,12 +1,12 @@
-# Estudio de Imágenes IA PRO
+# Estudio de Imágenes IA PRO · HiSpaNet
 
-Suite profesional para creación, edición rápida en PC, restauración, escalado ×4, lotes `.ZIP`, collages, códigos QR locales y piezas publicitarias con IA local (AMD ROCm/Vulkan y NVIDIA CUDA) y respaldo en línea gratuito.
+Crea, edita y sorprende con Inteligencia Artificial en Windows 10 / 11 (64 bits): generación con IA, edición avanzada, collages, códigos QR locales, lotes en `.ZIP`, 3 días de prueba gratis y licencia vitalicia.
 
-## Descarga e Instalación
-1. Descarga el paquete **`Estudio_Imagenes_IA_Pro.zip`** desde la sección **Releases** de este repositorio (o desde nuestra [Página Oficial](https://corderorauly-raullg57.github.io/Estudio-Imagenes-IA/)).
-2. Descomprime la carpeta en tu PC con Windows 10/11.
-3. Ejecuta **`Estudio_Imagenes.bat`**.
+## Descarga directa en MEGA
+Descarga el paquete desde nuestra carpeta oficial:
+https://mega.nz/folder/v0oDmSbS#HXSm-xYrcSHIVlk6vwYRTw
 
-## Licencia y Activación
-- Incluye **3 días de prueba gratuita** con todas las funciones desbloqueadas.
-- Para obtener tu **Licencia PRO Vitalicia**, abre el programa, pulsa **★ Activar PRO**, copia tu **ID de Equipo** (`EAI-XXXX-XXXX`) y envíalo por WhatsApp al **+53 55081288**.
+## Empezar en 3 pasos
+1. Haz doble clic en **`Estudio_Imagenes.bat`**.
+2. Abre tu navegador en **`http://localhost:8130`**.
+3. Disfruta de los **3 días de prueba gratis** o activa tu **Licencia PRO Vitalicia** enviando tu **ID de Equipo** (`EAI-XXXX-XXXX`) por WhatsApp al **+53 55081288**.
